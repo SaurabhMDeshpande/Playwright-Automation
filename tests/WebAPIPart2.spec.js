@@ -1,4 +1,4 @@
-//Login UI  -> .json
+//Login UI  -> .json login once from UI and save the state to .json file and use that state in API test cases
 
 //test browser-> .json , cart-,order, orderdetails,orderhistory
 const { test, expect } = require('@playwright/test');
@@ -13,6 +13,7 @@ test.beforeAll(async ({ browser }) => {
     await page.locator("[value='Login']").click();
     await page.waitForLoadState('networkidle');
     await context.storageState({ path: 'state.json' });
+    // all data from application is stored here in state.json file and we can use this state.json file in API test cases to get the token and use that token in API test cases
     webContext = await browser.newContext({ storageState: 'state.json' });
 
 
@@ -76,6 +77,7 @@ test('@Client App login', async () => {
 
 
 });
+// test 2 to check some different things in the application like product name, email etc
 test('@API Test case 2', async () => {
     const email = "";
     const productName = 'ZARA COAT 3';

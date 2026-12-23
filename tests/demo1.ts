@@ -22,6 +22,11 @@ user.location = "hyderabad";
 
 
 
+// to run typecript
+// tsc demo1.ts
+// then run js file
+
+
 
 
 
